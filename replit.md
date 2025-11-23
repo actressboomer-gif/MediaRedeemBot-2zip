@@ -9,10 +9,17 @@ MediaRedeemBot is a Telegram bot application that manages video content distribu
 **November 23, 2025**
 - Fixed critical initialization race condition by restructuring bot.ts to load data before starting polling
 - Installed Node.js 20 and all dependencies
-- Configured @replit/object-storage v1.0.0 for data persistence
+- Switched to file-based persistent storage for 100% reliable data retention
 - Set up environment variables (TELEGRAM_BOT_TOKEN, ADMIN_TELEGRAM_ID)
 - Removed unsupported 'supports_streaming' option from video sending
-- Bot now initializes cleanly: loads data → creates bot instance → starts polling
+- Bot now saves all data immediately:
+  - User tokens and balances
+  - Video codes and file IDs
+  - Referral data
+  - Admin list
+  - Used codes per user
+- Data stored in: `/bot-data/` directory (users.json, videos.json, admins.json)
+- Bot initializes cleanly: loads data → creates bot instance → starts polling
 
 # User Preferences
 
