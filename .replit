@@ -7,7 +7,7 @@ packages = ["nodejs-20_x", "unzip"]
 expertMode = true
 
 [workflows]
-runButton = "Start Bot"
+runButton = "Project"
 
 [[workflows.workflow]]
 name = "Start Bot"
@@ -17,3 +17,23 @@ mode = "sequential"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "npx tsx src/bot.ts"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start Telegram Bot"
+
+[[workflows.workflow]]
+name = "Start Telegram Bot"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd MediaRedeemBot && npm start"
+
+[workflows.workflow.metadata]
+outputType = "console"
