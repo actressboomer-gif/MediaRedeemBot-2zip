@@ -9,11 +9,13 @@ MediaRedeemBot is a Telegram bot application that manages video content distribu
 **December 24, 2025**
 - Added image (.jpeg, .png) and file (.pdf, .doc, etc.) code generation
 - Admins can now send images and files (same workflow as videos)
-- Added admin settings menu (/adminsettings command)
-- Admin can toggle/adjust referral threshold (how many friends needed for unlimited)
-- Admin can toggle/adjust unlimited token days duration
+- Added admin settings menu (/adminsettings command) with 3 toggle controls:
+  - **Referral threshold** toggle: Adjust how many friends users need to refer for unlimited tokens
+  - **Unlimited days** toggle: Adjust how many days users get unlimited tokens
+  - **Auto-delete time** toggle: Adjust message deletion time (default 10 seconds)
 - Settings saved persistently in settings.json
 - Updated code redemption to work with all media types (video, image, file)
+- All messages now use the admin-configured auto-delete time instead of hardcoded 10 seconds
 - Each media type shows appropriate emoji and message
 
 **November 23, 2025**
