@@ -39,5 +39,5 @@ args = "cd MediaRedeemBot && npm start"
 outputType = "console"
 
 [deployment]
-deploymentTarget = "vm"
+deploymentTarget = "autoscale"
 run = ["bash", "-c", "cd MediaRedeemBot && npm start"]
