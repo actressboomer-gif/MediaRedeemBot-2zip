@@ -37,3 +37,7 @@ args = "cd MediaRedeemBot && npm start"
 
 [workflows.workflow.metadata]
 outputType = "console"
+
+[deployment]
+deploymentTarget = "vm"
+run = ["npm", "start"]
