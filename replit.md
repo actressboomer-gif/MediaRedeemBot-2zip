@@ -2,9 +2,19 @@
 
 MediaRedeemBot is a Telegram bot application that manages video content distribution through a token-based redemption system. The bot requires users to join specific Telegram channels before accessing content, implements a referral program, and uses unique codes for video redemption. Built with Node.js and TypeScript, it integrates with Replit Object Storage for data persistence.
 
-**Status**: ✅ Fully operational (last updated: November 23, 2025)
+**Status**: ✅ Fully operational (last updated: December 24, 2025)
 
 # Recent Changes
+
+**December 24, 2025**
+- Added image (.jpeg, .png) and file (.pdf, .doc, etc.) code generation
+- Admins can now send images and files (same workflow as videos)
+- Added admin settings menu (/adminsettings command)
+- Admin can toggle/adjust referral threshold (how many friends needed for unlimited)
+- Admin can toggle/adjust unlimited token days duration
+- Settings saved persistently in settings.json
+- Updated code redemption to work with all media types (video, image, file)
+- Each media type shows appropriate emoji and message
 
 **November 23, 2025**
 - Fixed critical initialization race condition by restructuring bot.ts to load data before starting polling
@@ -12,13 +22,8 @@ MediaRedeemBot is a Telegram bot application that manages video content distribu
 - Switched to file-based persistent storage for 100% reliable data retention
 - Set up environment variables (TELEGRAM_BOT_TOKEN, ADMIN_TELEGRAM_ID)
 - Removed unsupported 'supports_streaming' option from video sending
-- Bot now saves all data immediately:
-  - User tokens and balances
-  - Video codes and file IDs
-  - Referral data
-  - Admin list
-  - Used codes per user
-- Data stored in: `/bot-data/` directory (users.json, videos.json, admins.json)
+- Bot now saves all data immediately
+- Data stored in: `/bot-data/` directory (users.json, videos.json, admins.json, images.json, files.json, settings.json)
 - Bot initializes cleanly: loads data → creates bot instance → starts polling
 
 # User Preferences
