@@ -40,4 +40,4 @@ outputType = "console"
 
 [deployment]
 deploymentTarget = "vm"
-run = ["npm", "start"]
+run = ["bash", "-c", "cd MediaRedeemBot && npm start"]
