@@ -50,18 +50,18 @@ The main application starts via `tsx src/bot.ts`, using TSX for TypeScript execu
 
 ## Data Storage
 
-**Storage Solution: Replit Object Storage**
-- Uses `@replit/object-storage` client for persistent data
-- Three primary data stores:
-  - `videos.json` - Maps redemption codes to video file IDs
-  - `users.json` - Stores user data including tokens, referrals, and usage history
-  - `admins.json` - Maintains admin user list
+**Storage Solution: SQLite**
+- Uses `sqlite` and `sqlite3` for persistent structured data
+- Data stored in: `/MediaRedeemBot/bot-data/database.sqlite`
+- Tables:
+  - `videos`: Maps redemption codes to video file IDs
+  - `images`: Maps redemption codes to image file IDs
+  - `files`: Maps redemption codes to file IDs
+  - `users`: Stores user data including tokens, referrals, and usage history
+  - `admins`: Maintains admin user list
+  - `settings`: Stores global bot configurations
 
-**Data Models:**
-- `VideoData`: Contains fileId and unique redemption code
-- `UserData`: Tracks userId, token balance, referral count, referrer ID, unlimited access expiry, used codes array, and join timestamp
-
-**Rationale:** Object storage was chosen over a traditional database for simplicity and seamless Replit integration. This approach works well for the bot's moderate data volume and straightforward access patterns.
+**Rationale:** SQLite provides a more robust and scalable way to manage structured data compared to plain JSON files, especially for handling relational data like user referrals and media codes.
 
 ## Authentication & Authorization
 
